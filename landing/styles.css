@@ -1,0 +1,51 @@
+body {
+  font-family: "Inter", sans-serif;
+  color: #212529;
+}
+
+h1,
+h2,
+.display-4 {
+  font-family: "Merriweather", serif;
+}
+
+.hero {
+  background: linear-gradient(135deg, #fff8f0 0%, #fde9d9 100%);
+}
+
+.hero-img {
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+  width: 100%;
+  max-height: 420px;
+}
+
+.feature-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.cta {
+  background: linear-gradient(135deg, #212529 0%, #3b2a1d 100%);
+  color: #fff;
+  border-radius: 1rem;
+}
+
+footer {
+  background-color: #212529;
+  color: #adb5bd;
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+    text-align: center;
+  }
+}

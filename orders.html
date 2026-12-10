@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы</title>
+    <link rel="stylesheet" href="general.css">
+    <link rel="stylesheet" href="orderstyles.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <main>
+            <a href="landing/index.html">
+                <h1>Food Construct</h1>
+            </a>
+            <nav>
+                <a href="main.html">О нас</a>
+                <a href="order.html">Собрать Ланч</a>
+                <a href="checkout.html">Оформить заказ</a>
+                <a href="orders.html">Заказы</a>
+                <a href="form.html">Обратная связь</a>
+                <a href="auth.html">Войти</a>
+            </nav>
+        </main>
+
+        <section class="orders-page">
+            <h2>История заказов</h2>
+            <div id="ordersList"></div>
+        </section>
+
+        <footer id="contacts">
+            <p>Позвонить нам +7-000-000-00-00</p>
+        </footer>
+    </div>
+    <template id="modalTemplate">
+        <div class="modal-overlay">
+            <div class="modal" role="dialog" aria-modal="true">
+                <button type="button" class="modal__close" aria-label="Закрыть">×</button>
+                <h2 class="modal__title"></h2>
+                <div class="modal__content"></div>
+                <div class="modal__actions"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="emptyOrdersTemplate">
+        <div class="empty-orders">
+            <h2>Заказов пока нет</h2>
+            <p>Соберите ланч, оформите его — и он появится здесь.</p>
+            <a class="sticky-order-btn" href="order.html">Собрать ланч</a>
+        </div>
+    </template>
+
+    <template id="orderCardTemplate">
+        <article class="order-history-card">
+            <div>
+                <h2 data-field="title"></h2>
+                <p class="order-date" data-field="date"></p>
+                <p data-field="composition"></p>
+            </div>
+            <div class="order-meta">
+                <strong data-field="cost"></strong>
+                <span data-field="delivery"></span>
+            </div>
+            <div class="order-actions">
+                <button type="button" data-action="details">Подробнее</button>
+                <button type="button" data-action="edit">Ред.</button>
+                <button type="button" class="danger" data-action="delete">Удалить</button>
+            </div>
+        </article>
+    </template>
+
+    <template id="detailsTemplate">
+        <div>
+            <p><strong>Состав заказа</strong></p>
+            <p data-field="items"></p>
+            <p><strong>Получатель:</strong> <span data-field="fullName"></span></p>
+            <p><strong>Телефон:</strong> <span data-field="phone"></span></p>
+            <p><strong>Email:</strong> <span data-field="email"></span></p>
+            <p><strong>Адрес:</strong> <span data-field="address"></span></p>
+            <p><strong>Доставка:</strong> <span data-field="delivery"></span></p>
+            <p><strong>Комментарий:</strong> <span data-field="comment"></span></p>
+        </div>
+    </template>
+
+    <template id="editOrderTemplate">
+        <form class="edit-form">
+            <label>Имя<input name="fullName" required></label>
+            <label>Email<input type="email" name="email" required></label>
+            <label>Телефон<input name="phone" required></label>
+            <label>Адрес доставки<input name="address" required></label>
+            <label>Тип доставки
+                <select name="type">
+                    <option value="now">Как можно скорее</option>
+                    <option value="by_time">К указанному времени</option>
+                </select>
+            </label>
+            <label>Время доставки
+                <input type="time" name="time" min="07:00" max="23:00" step="300">
+            </label>
+            <label>Комментарий<textarea name="comment"></textarea></label>
+        </form>
+    </template>
+
+    <script src="orders-script.js"></script>
+</body>
+
+</html>

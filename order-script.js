@@ -1,4 +1,3 @@
-// order-script.js — order.html only
 let DISHES = [];
 const result = emptyResult();
 let catPrices = [0, 0, 0, 0, 0];
