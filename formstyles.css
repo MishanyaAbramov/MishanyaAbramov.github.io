@@ -4,7 +4,6 @@ form {
   width: 500px;
 }
 
-/*blur*/
 body::before {
   content: "";
   position: fixed;
@@ -17,7 +16,6 @@ body::before {
   transform: scale(1.1);
 }
 
-/*vignette*/
 body::after {
   content: "";
   position: fixed;

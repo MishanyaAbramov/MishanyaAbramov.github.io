@@ -244,7 +244,6 @@ button {
   }
 }
 
-/* Sticky order bar at the bottom of order.html */
 .sticky-order-bar {
   position: fixed;
   left: 0;
@@ -256,11 +255,9 @@ button {
   box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
   transform: translateY(100%);
   transition: transform 0.25s ease;
-  /* Pad for iOS home-indicator safe area */
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
-/* Show the bar when at least one dish is chosen */
 .sticky-order-bar.visible {
   transform: translateY(0);
 }
@@ -296,7 +293,7 @@ button {
 .sticky-order-btn {
   display: inline-block;
   padding: 12px 22px;
-  background: #e8542f; /* match your brand color */
+  background: #e8542f;
   color: #fff;
   text-decoration: none;
   border-radius: 8px;
@@ -393,7 +390,6 @@ body.has-sticky-bar .wrapper {
   color: #f2a900;
 }
 
-/* orderstyles.css (append) */
 .card_out .append.remove {
   background: #fff;
   color: #e8542f;
@@ -405,7 +401,6 @@ body.has-sticky-bar .wrapper {
   color: #fff;
 }
 
-/* Optional: lay the chosen dishes out like the order page */
 .chosen-dishes {
   display: flex;
   flex-wrap: wrap;
