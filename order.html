@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Собрать ланч | Food Construct</title>
     <link rel="stylesheet" href="css/pages/menu.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,17 +18,19 @@
 <body>
     <div class="wrapper">
         <main>
-            <a href="landing/index.html">
-                <h1>Food Construct</h1>
-            </a>
-            <nav>
-                <a href="main.html">О нас</a>
-                <a href="order.html">Собрать Ланч</a>
-                <a href="checkout.html">Оформить заказ</a>
-                <a href="orders.html">Заказы</a>
-                <a href="form.html">Обратная связь</a>
-                <a href="auth.html">Войти</a>
-            </nav>
+            <header>
+                <a href="landing/index.html">
+                    <h1>Food Construct</h1>
+                </a>
+                <nav aria-label="Основная навигация">
+                    <a href="main.html">О нас</a>
+                    <a href="order.html">Собрать Ланч</a>
+                    <a href="checkout.html">Оформить заказ</a>
+                    <a href="orders.html">Заказы</a>
+                    <a href="form.html">Обратная связь</a>
+                    <a href="auth.html">Войти</a>
+                </nav>
+            </header>
 
             <section class="combos">
                 <h2>Доступные для заказа комбо</h2>
@@ -118,9 +120,9 @@
             <section class="products">
                 <h2>Супы</h2>
                 <div class="filters">
-                    <button class="filter" data-kind="fish">Рыбный</button>
-                    <button class="filter" data-kind="meat">Мясной</button>
-                    <button class="filter" data-kind="veg">Вегетарианский</button>
+                    <button type="button" class="filter" data-kind="fish">Рыбный</button>
+                    <button type="button" class="filter" data-kind="meat">Мясной</button>
+                    <button type="button" class="filter" data-kind="veg">Вегетарианский</button>
                 </div>
                 <div class="cardholder" data-dish="soup"></div>
             </section>
@@ -128,9 +130,9 @@
             <section class="products">
                 <h2>Главные блюда</h2>
                 <div class="filters">
-                    <button class="filter" data-kind="fish">Рыбное</button>
-                    <button class="filter" data-kind="meat">Мясное</button>
-                    <button class="filter" data-kind="veg">Вегетарианское</button>
+                    <button type="button" class="filter" data-kind="fish">Рыбное</button>
+                    <button type="button" class="filter" data-kind="meat">Мясное</button>
+                    <button type="button" class="filter" data-kind="veg">Вегетарианское</button>
                 </div>
                 <div class="cardholder" data-dish="mainDish"></div>
             </section>
@@ -138,9 +140,9 @@
             <section class="products">
                 <h2>Салаты и стартеры</h2>
                 <div class="filters">
-                    <button class="filter" data-kind="fish">Рыбный</button>
-                    <button class="filter" data-kind="meat">Мясной</button>
-                    <button class="filter" data-kind="veg">Вегетарианский</button>
+                    <button type="button" class="filter" data-kind="fish">Рыбный</button>
+                    <button type="button" class="filter" data-kind="meat">Мясной</button>
+                    <button type="button" class="filter" data-kind="veg">Вегетарианский</button>
                 </div>
                 <div class="cardholder" data-dish="salad"></div>
             </section>
@@ -148,8 +150,8 @@
             <section class="products">
                 <h2>Напитки</h2>
                 <div class="filters">
-                    <button class="filter" data-kind="cold">Холодный</button>
-                    <button class="filter" data-kind="hot">Горячий</button>
+                    <button type="button" class="filter" data-kind="cold">Холодный</button>
+                    <button type="button" class="filter" data-kind="hot">Горячий</button>
                 </div>
                 <div class="cardholder" data-dish="drink"></div>
             </section>
@@ -157,9 +159,9 @@
             <section class="products">
                 <h2>Десерты</h2>
                 <div class="filters">
-                    <button class="filter" data-kind="small">Маленькая порция</button>
-                    <button class="filter" data-kind="medium">Средняя порция</button>
-                    <button class="filter" data-kind="large">Большая порция</button>
+                    <button type="button" class="filter" data-kind="small">Маленькая порция</button>
+                    <button type="button" class="filter" data-kind="medium">Средняя порция</button>
+                    <button type="button" class="filter" data-kind="large">Большая порция</button>
                 </div>
                 <div class="cardholder" data-dish="dessert"></div>
             </section>
@@ -190,7 +192,7 @@
                 <p class="long_t"></p>
                 <p class="weight"></p>
             </div>
-            <button class="append">Добавить</button>
+            <button type="button" class="append">Добавить</button>
         </div>
     </template>
 

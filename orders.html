@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Заказы</title>
+    <title>Заказы | Food Construct</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/pages/menu.css">
     <link rel="stylesheet" href="css/pages/orders.css">
@@ -13,23 +13,25 @@
 <body>
     <div class="wrapper">
         <main>
-            <a href="landing/index.html">
-                <h1>Food Construct</h1>
-            </a>
-            <nav>
-                <a href="main.html">О нас</a>
-                <a href="order.html">Собрать Ланч</a>
-                <a href="checkout.html">Оформить заказ</a>
-                <a href="orders.html">Заказы</a>
-                <a href="form.html">Обратная связь</a>
-                <a href="auth.html">Войти</a>
-            </nav>
-        </main>
+            <header>
+                <a href="landing/index.html">
+                    <h1>Food Construct</h1>
+                </a>
+                <nav aria-label="Основная навигация">
+                    <a href="main.html">О нас</a>
+                    <a href="order.html">Собрать Ланч</a>
+                    <a href="checkout.html">Оформить заказ</a>
+                    <a href="orders.html">Заказы</a>
+                    <a href="form.html">Обратная связь</a>
+                    <a href="auth.html">Войти</a>
+                </nav>
+            </header>
 
-        <section class="orders-page">
-            <h2>История заказов</h2>
-            <div id="ordersList"></div>
-        </section>
+            <section class="orders-page">
+                <h2>История заказов</h2>
+                <div id="ordersList"></div>
+            </section>
+        </main>
 
         <footer id="contacts">
             <p>Позвонить нам +7-000-000-00-00</p>

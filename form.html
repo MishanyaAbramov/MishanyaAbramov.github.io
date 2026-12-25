@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Обратная связь | Food Construct</title>
     <link rel="stylesheet" href="css/pages/forms.css">
     <link rel="stylesheet" href="css/base.css">
 
@@ -17,12 +17,14 @@
 
 <body>
     <div class="wrapper">
-        <a href="landing/index.html">
-            <h1>На главную</h1>
-        </a>
+        <header>
+            <a href="landing/index.html">
+                <h1>На главную</h1>
+            </a>
+        </header>
         <main>
 
-            <form action="https://httpbin.org/post" method="POST">
+            <form action="https://httpbin.org/post" method="POST" enctype="multipart/form-data">
                 <h2>Форма обратной связи</h2>
                 <label for="name">ФИО</label>
                 <input type="text" id="name" name="name" style="width: 300px;" placeholder="Введите ФИО" required>
@@ -52,3 +54,5 @@
     </div>
     <script src="js/reveal-anim.js"></script>
 </body>
+
+</html>
