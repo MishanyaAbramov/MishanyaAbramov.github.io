@@ -9,3 +9,13 @@ export function emptyResult() {
     dessert: "",
   };
 }
+
+export function isValidSelection(selection) {
+  const has = (category) => Boolean(selection[category]);
+
+  return (
+    has("drink") &&
+    (has("mainDish") || has("salad")) &&
+    (!has("salad") || has("soup") || has("mainDish"))
+  );
+}

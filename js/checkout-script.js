@@ -1,4 +1,4 @@
-import { categories, emptyResult } from "./shared.js";
+import { categories, emptyResult, isValidSelection } from "./shared.js";
 import { clearSelection, loadSelection, saveOrder, saveSelection } from "./storage.js";
 import { loadDishes as fetchDishes } from "./menu.js";
 
@@ -27,6 +27,17 @@ function renderSummary() {
   const holder = document.querySelector("#chosenDishes");
   if (!holder) return;
   holder.innerHTML = "";
+
+  const selectedItems = categories.filter((category) => byKeyword[result[category]]);
+  if (selectedItems.length === 0) {
+    const message = document.createElement("p");
+    message.append("Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу ");
+    const link = document.createElement("a");
+    link.href = "order.html";
+    link.textContent = "Собрать ланч";
+    message.append(link, ".");
+    holder.append(message);
+  }
 
   categories.forEach((category) => {
     const dish = byKeyword[result[category]];
@@ -88,13 +99,11 @@ function getSelectedItems() {
 }
 
 function validateSelection() {
-  const has = (category) => Boolean(result[category]);
-  const selectedCount = categories.slice(0, 4).filter(has).length;
-  if (selectedCount === 0 && !has("dessert")) return "Ничего не выбрано. Выберите блюда для заказа";
-  if (!has("drink")) return "Выберите напиток";
-  if (!has("mainDish") && !has("salad")) return "Выберите главное блюдо или салат";
-  if (has("salad") && !has("soup") && !has("mainDish")) return "Выберите суп или главное блюдо";
-  return "";
+  if (isValidSelection(result)) return "";
+  if (!result.drink) return "Выберите напиток";
+  if (!result.mainDish && !result.salad) return "Выберите главное блюдо или салат";
+  if (result.salad && !result.soup && !result.mainDish) return "Выберите суп или главное блюдо";
+  return "Выберите допустимое комбо";
 }
 
 if (form) {

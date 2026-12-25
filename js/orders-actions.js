@@ -1,29 +1,29 @@
 import { loadOrders, saveOrders } from "./storage.js";
 
-function cloneTemplate(id) {
+export function cloneTemplate(id) {
   const template = document.getElementById(id);
   if (!template) throw new Error(`Template #${id} was not found`);
   return template.content.firstElementChild.cloneNode(true);
 }
 
-function formatDate(value) {
+export function formatDate(value) {
   return new Date(value).toLocaleString("ru-RU", {
     dateStyle: "short",
     timeStyle: "short",
   });
 }
 
-function deliveryText(order) {
+export function deliveryText(order) {
   return order.delivery?.type === "by_time" && order.delivery.time
     ? `К ${order.delivery.time}`
     : "Как можно скорее (с 7:00 до 23:00)";
 }
 
-function compositionText(order) {
+export function compositionText(order) {
   return order.items?.map((i) => i.name).join(", ") || "Нет блюд";
 }
 
-function orderCost(order) {
+export function orderCost(order) {
   return order.totalCost ?? 0;
 }
 

@@ -214,21 +214,23 @@ fieldset {
 }
 
 .sticky-order-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
+  position: sticky;
   bottom: 0;
-  z-index: 1000;
+  z-index: 10;
   background: #fff;
   border-top: 1px solid #e0e0e0;
   box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
-  transform: translateY(100%);
-  transition: transform 0.25s ease;
+  transition: opacity 0.25s ease;
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
 .sticky-order-bar.visible {
-  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.sticky-order-bar:not(.visible) {
+  display: none;
 }
 
 .sticky-order-inner {
@@ -239,7 +241,6 @@ fieldset {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  position: sticky;
 }
 
 .sticky-order-summary {

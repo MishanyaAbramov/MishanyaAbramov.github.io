@@ -1,4 +1,4 @@
-import { categories, emptyResult } from "./shared.js";
+import { categories, emptyResult, isValidSelection } from "./shared.js";
 import { loadSelection, saveSelection } from "./storage.js";
 import { loadDishes as fetchDishes } from "./menu.js";
 
@@ -26,13 +26,15 @@ function updateStickyBar() {
   stickyCount.textContent = pluralizeDishes(selectedCount);
   stickyCost.textContent = `${currentCost} ₽`;
 
-  const canCheckout = selectedCount > 0;
+  const hasSelection = selectedCount > 0;
+  const canCheckout = isValidSelection(result);
   stickyCheckoutBtn.setAttribute("aria-disabled", String(!canCheckout));
+  stickyCheckoutBtn.tabIndex = canCheckout ? 0 : -1;
   stickyCheckoutBtn.textContent = canCheckout
     ? "Перейти к оформлению"
     : "Выберите блюда";
 
-  if (canCheckout) {
+  if (hasSelection) {
     stickyBar.classList.add("visible");
     document.body.classList.add("has-sticky-bar");
   } else {

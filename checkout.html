@@ -31,14 +31,13 @@
                 <a href="auth.html">Войти</a>
             </nav>
 
-            <div class="chosen-dishes" id="chosenDishes"></div>
-
             <section class="order-form">
                 <h1>Сделать заказ</h1>
+                <div class="chosen-dishes" id="chosenDishes" aria-live="polite"></div>
                 <form action="https://httpbin.org/post" method="post" enctype="multipart/form-data">
 
                     <div class="order-data">
-                        <div class="chosen-dishes" id="chosenDishes"></div>
+
                         <h2>Ваш заказ</h2>
                         <label for="soup">Суп</label>
                         <p id="soup" class="ord_inp" name="soup">Блюдо не выбрано</p>
