@@ -6,7 +6,7 @@
     "category": "soup",
     "kind": "meat",
     "count": "350 г",
-    "image": "pics/borscht (2).png"
+    "image": "food/borscht (2).png"
   },
   {
     "keyword": "tom-yum",
@@ -15,7 +15,7 @@
     "category": "soup",
     "kind": "fish",
     "count": "300 г",
-    "image": "pics/tom-yum.png"
+    "image": "food/tom-yum.png"
   },
   {
     "keyword": "potato-soup",
@@ -24,7 +24,7 @@
     "category": "soup",
     "kind": "veg",
     "count": "400 г",
-    "image": "pics/potato-soup.png"
+    "image": "food/potato-soup.png"
   },
   {
     "keyword": "fish-soup",
@@ -42,7 +42,7 @@
     "category": "soup",
     "kind": "veg",
     "count": "300 г",
-    "image": "food/shroom.jfif"
+    "image": "food/shroom.png"
   },
   {
     "keyword": "chicken-noodle-soup",
@@ -60,7 +60,7 @@
     "category": "mainDish",
     "kind": "meat",
     "count": "200 г",
-    "image": "pics/chicken-tenders.png"
+    "image": "food/chicken-tenders.png"
   },
   {
     "keyword": "fried-potatoes",
@@ -69,7 +69,7 @@
     "category": "mainDish",
     "kind": "veg",
     "count": "400 г",
-    "image": "pics/fries.png"
+    "image": "food/fries.png"
   },
   {
     "keyword": "pasta-carbonara",
@@ -78,7 +78,7 @@
     "category": "mainDish",
     "kind": "meat",
     "count": "300 г",
-    "image": "pics/pasta.png"
+    "image": "food/pasta.png"
   },
   {
     "keyword": "salmon-steak",
@@ -123,7 +123,7 @@
     "category": "salad",
     "kind": "meat",
     "count": "200 г",
-    "image": "food/cesar-chicken.png"
+    "image": "food/cesar.png"
   },
   {
     "keyword": "greek-salad",
@@ -132,7 +132,7 @@
     "category": "salad",
     "kind": "veg",
     "count": "220 г",
-    "image": "food/greek-salad.avif"
+    "image": "food/greek.png"
   },
   {
     "keyword": "veg-spring-rolls",
@@ -141,7 +141,7 @@
     "category": "salad",
     "kind": "veg",
     "count": "200 г",
-    "image": "food/spring-rolls.avif"
+    "image": "food/roll.png"
   },
   {
     "keyword": "avocado-salad",
@@ -159,7 +159,7 @@
     "category": "salad",
     "kind": "veg",
     "count": "200 г",
-    "image": "food/caprese.avif"
+    "image": "food/caprese.png"
   },
   {
     "keyword": "beer",
@@ -168,7 +168,7 @@
     "category": "drink",
     "kind": "cold",
     "count": "500 мл",
-    "image": "pics/beer.png"
+    "image": "food/beer.png"
   },
   {
     "keyword": "wine",
@@ -177,7 +177,7 @@
     "category": "drink",
     "kind": "cold",
     "count": "750 мл",
-    "image": "pics/wine.webp"
+    "image": "food/wine.webp"
   },
   {
     "keyword": "apple-juice",
@@ -186,7 +186,7 @@
     "category": "drink",
     "kind": "cold",
     "count": "250 мл",
-    "image": "pics/apple-juice.webp"
+    "image": "food/apple-juice.webp"
   },
   {
     "keyword": "lemonade",
@@ -222,7 +222,7 @@
     "category": "dessert",
     "kind": "small",
     "count": "30 г",
-    "image": "food/macaron.avif"
+    "image": "food/macaron.webp"
   },
   {
     "keyword": "eclair",

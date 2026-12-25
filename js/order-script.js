@@ -1,3 +1,7 @@
+import { categories, emptyResult } from "./shared.js";
+import { loadSelection, saveSelection } from "./storage.js";
+import { loadDishes as fetchDishes } from "./menu.js";
+
 let DISHES = [];
 const result = emptyResult();
 let catPrices = [0, 0, 0, 0, 0];
@@ -147,17 +151,16 @@ function highlightSavedSelection() {
   updateStickyBar();
 }
 
-async function loadDishes() {
+async function initializeMenu() {
   try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error(`Ошибка загрузки: ${response.status}`);
-    DISHES = await response.json();
+    DISHES = await fetchDishes();
     renderDishes();
     highlightSavedSelection();
   } catch (error) {
-    console.error("Не удалось загрузить блюда:", error);
-    alert("Не удалось загрузить меню. Попробуйте позже.");
+    console.error("Unable to load dishes:", error);
+    alert("Unable to load the menu. Please try again later.");
   }
 }
 
-document.addEventListener("DOMContentLoaded", loadDishes);
+
+document.addEventListener("DOMContentLoaded", initializeMenu);

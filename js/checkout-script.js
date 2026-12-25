@@ -1,4 +1,6 @@
-const ORDERS_KEY = "successfulOrders";
+import { categories, emptyResult } from "./shared.js";
+import { clearSelection, loadSelection, saveOrder, saveSelection } from "./storage.js";
+import { loadDishes as fetchDishes } from "./menu.js";
 
 let DISHES = [];
 let catPrices = [0, 0, 0, 0, 0];
@@ -6,32 +8,6 @@ let currentCost = 0;
 const result = emptyResult();
 const byKeyword = {};
 const form = document.querySelector("form");
-
-function loadOrders() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (error) {
-    console.warn("Не удалось прочитать заказы:", error);
-    return [];
-  }
-}
-
-function saveOrder(order) {
-  try {
-    const orders = loadOrders();
-    orders.push({
-      id: `order_${Date.now()}_${Math.random().toString(16).slice(2)}`,
-      createdAt: new Date().toISOString(),
-      ...order,
-    });
-    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-    return true;
-  } catch (error) {
-    console.error("Не удалось сохранить заказ:", error);
-    return false;
-  }
-}
 
 function renderSummary() {
   categories.forEach((category) => {
@@ -173,18 +149,16 @@ if (form) {
   });
 }
 
-async function loadDishes() {
+async function initializeCheckout() {
   try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    DISHES = await response.json();
+    DISHES = await fetchDishes();
     DISHES.forEach((dish) => { byKeyword[dish.keyword] = dish; });
-    restoreSelection();
   } catch (error) {
-    console.error("Не удалось загрузить блюда:", error);
-    showNotification("Не удалось загрузить меню. Попробуйте позже.");
-    restoreSelection();
+    console.error("Unable to load dishes:", error);
+    showNotification("Unable to load the menu. Please try again later.");
   }
+  restoreSelection();
 }
 
-document.addEventListener("DOMContentLoaded", loadDishes);
+
+document.addEventListener("DOMContentLoaded", initializeCheckout);

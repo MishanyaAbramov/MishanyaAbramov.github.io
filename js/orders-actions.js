@@ -1,24 +1,9 @@
-const ORDERS_KEY = "successfulOrders";
-const ordersList = document.querySelector("#ordersList");
+import { loadOrders, saveOrders } from "./storage.js";
 
 function cloneTemplate(id) {
-  const tpl = document.getElementById(id);
-  if (!tpl) throw new Error(`Шаблон #${id} не найден`);
-  return tpl.content.firstElementChild.cloneNode(true);
-}
-
-function loadOrders() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    console.warn("Не удалось прочитать заказы:", e);
-    return [];
-  }
-}
-
-function saveOrders(orders) {
-  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+  const template = document.getElementById(id);
+  if (!template) throw new Error(`Template #${id} was not found`);
+  return template.content.firstElementChild.cloneNode(true);
 }
 
 function formatDate(value) {
@@ -75,7 +60,7 @@ function openModal(title, content, actions = []) {
   return { overlay, close };
 }
 
-function showDetails(order) {
+export function showDetails(order) {
   const content = cloneTemplate("detailsTemplate");
 
   const items = order.items?.length
@@ -101,7 +86,7 @@ function showDetails(order) {
   ]);
 }
 
-function editOrder(order, reload) {
+export function editOrder(order, reload) {
   const form = cloneTemplate("editOrderTemplate");
 
   form.elements.fullName.value = order.customer?.fullName || "";
@@ -178,7 +163,7 @@ function editOrder(order, reload) {
   ]);
 }
 
-function confirmDelete(order, reload) {
+export function confirmDelete(order, reload) {
   const content = document.createElement("p");
   content.textContent = `Удалить заказ от ${formatDate(order.createdAt)}? Действие необратимо.`;
 
@@ -202,49 +187,3 @@ function confirmDelete(order, reload) {
   ]);
 }
 
-function renderOrders() {
-  const allOrders = loadOrders().sort(
-    (a, b) => new Date(a.createdAt) - new Date(b.createdAt),
-  );
-
-  ordersList.replaceChildren();
-
-  if (!allOrders.length) {
-    ordersList.append(cloneTemplate("emptyOrdersTemplate"));
-    return;
-  }
-
-  const numberById = new Map(allOrders.map((o, i) => [o.id, i + 1]));
-
-  const displayOrders = [...allOrders].reverse();
-
-  displayOrders.forEach((order) => {
-    const article = cloneTemplate("orderCardTemplate");
-
-    article.querySelector('[data-field="title"]').textContent =
-      `Заказ №${numberById.get(order.id)}`;
-    article.querySelector('[data-field="date"]').textContent = formatDate(
-      order.createdAt,
-    );
-    article.querySelector('[data-field="composition"]').textContent =
-      compositionText(order);
-    article.querySelector('[data-field="cost"]').textContent =
-      `${orderCost(order)} ₽`;
-    article.querySelector('[data-field="delivery"]').textContent =
-      deliveryText(order);
-
-    article
-      .querySelector('[data-action="details"]')
-      .addEventListener("click", () => showDetails(order));
-    article
-      .querySelector('[data-action="edit"]')
-      .addEventListener("click", () => editOrder(order, renderOrders));
-    article
-      .querySelector('[data-action="delete"]')
-      .addEventListener("click", () => confirmDelete(order, renderOrders));
-
-    ordersList.append(article);
-  });
-}
-
-document.addEventListener("DOMContentLoaded", renderOrders);
